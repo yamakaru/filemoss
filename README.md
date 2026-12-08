@@ -2,11 +2,11 @@
 
 Free, private office tools: PDF, image and spreadsheet converters plus everyday calculators. Every tool runs 100% in the browser, so files never leave the user's device.
 
-Live: https://filemoss.pages.dev
+Live: https://filemoss.com
 
 - `python3 build.py`: generates the static site into `dist/`
 - `./test_all.sh`: builds the site, then runs unit tests (`tests/test_core.js`) and real-Chrome end-to-end tests (`tests/test_browser.js`) against the sample files in `tests/samples/`
-- Set `BASE=https://filemoss.pages.dev node tests/test_browser.js` to test the live site.
+- Set `BASE=https://filemoss.com node tests/test_browser.js` to test the live site.
 
 ## Rotating the IndexNow key (only when a deploy is approved)
 
