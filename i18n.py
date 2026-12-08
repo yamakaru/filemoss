@@ -338,12 +338,17 @@ if __name__=="__main__":
     _av=sys.argv[3:];_av=[a for j,a in enumerate(_av) if not(j and _av[j-1]=="--max-credits")]
     langs=[a for a in _av if not a.startswith("--")] or list(LANGS)
     P=pages();src={p:open(f"{D}/{p}").read() for p in P}
+    # C4: pages listed in legacy_en/<slug>.html keep their pre-C4 English source for every non-EN language (cached translations),
+    # while the EN page itself uses the rewritten text. Delete a legacy file once its new text is translated.
+    LEG={f"{os.path.basename(f)[:-5]}/index.html":open(f,encoding="utf-8").read() for f in glob.glob("legacy_en/*.html")}
+    assert all(k in src for k in LEG),sorted(set(LEG)-set(src))
+    lsrc={p:LEG.get(p,src[p]) for p in P}
     need={}
     done=sum(1 for p in P if "<details class='lsw'>" in src[p])
     if done:print(f"note: {done} English pages already carry the language switcher (built dist); it is ignored when counting")
     for p in P:
         if p=="about/index.html":continue  # C3 EN rewrite; chrome still localizes; body swapped from content/about.<lang>.html after localize()
-        need_for_page(strip_common(src[p]),need)
+        need_for_page(strip_common(lsrc[p]),need)
     ext={b:open(f"{D}/assets/{b}").read() for b in EXTJS if os.path.exists(f"{D}/assets/{b}")}
     for b,js in ext.items():
         for a,c,r in collect_js(js):s=unesc(r[0],r[1:-1]);need["j"+hk(s)]=("js",s)
@@ -369,7 +374,7 @@ if __name__=="__main__":
     for lang in langs:
         for p in P:
             o=f"{D}/{lang}/{p}";os.makedirs(os.path.dirname(o),exist_ok=True)
-            html=localize(src[p],lang,path_of(p))
+            html=localize(lsrc[p],lang,path_of(p))
             if p=="about/index.html":
                 html=apply_translated_about(html,lang)
             open(o,"w").write(html)

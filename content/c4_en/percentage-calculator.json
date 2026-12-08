@@ -1,0 +1,25 @@
+{
+ "g": "<h2>How to use the percentage calculator</h2><p>The page holds six small calculators, one per line. Type into the boxes on any line and its answer appears after the equals sign; the other lines are not affected.</p><ol><li><b>What is X% of Y?</b> Tips, discounts, sales tax, commission.</li><li><b>X is what % of Y?</b> Test scores, budget shares, completion rates.</li><li><b>% change from A to B:</b> price changes, growth, pay rises. The result shows a plus or minus sign and the word increase or decrease.</li><li><b>Increase X by P%</b> and <b>Decrease X by P%:</b> a new price after a markup or a discount.</li><li><b>% difference between A and B:</b> comparing two values when neither one is the starting point.</li></ol><h2>The formulas, with everyday examples</h2><ul><li><b>X% of Y</b> = X ÷ 100 × Y. An 18% tip on a $64.50 bill is 0.18 × 64.50 = 11.61.</li><li><b>X is what % of Y</b> = X ÷ Y × 100. 42 correct answers out of 56 is 75%.</li><li><b>Percent change</b> = (new − old) ÷ |old| × 100. From 80 to 100 is +25%; from 100 back to 80 is −20%.</li><li><b>Increase by P%</b> = X × (1 + P ÷ 100). <b>Decrease by P%</b> = X × (1 − P ÷ 100). A $79.99 jacket at 25% off shows 59.9925, so $59.99.</li><li><b>Percent difference</b> = |A − B| ÷ ((A + B) ÷ 2) × 100. 40 and 60 differ by 40%.</li></ul><p>This is the same method the US Bureau of Labor Statistics uses for price changes: subtract the earlier value from the later one, divide by the earlier value and multiply by 100.</p><h2>Percent change or percent difference?</h2><p>Percent change has a direction and always divides by the starting value: 40 to 60 is +50%, but 60 to 40 is −33.3333%. Percent difference divides by the average of the two numbers, so it gives 40% whichever way round you enter them. Use change for before-and-after numbers, and difference for two measurements of equal standing, such as two quotes.</p><h2>Working backwards to the original number</h2><p>If a price is $96 after a 20% rise, the original is 96 ÷ 1.2 = $80, not 96 minus 20% (which gives 76.80). After a discount, divide by (1 − P ÷ 100): $45 after 10% off was 45 ÷ 0.9 = $50. You can check either answer on the change line or the decrease line.</p><h2>Three traps to avoid</h2><ul><li><b>Changes compound.</b> A 20% drop followed by a 20% rise takes 100 to 80 and then to 96, not back to 100. The BLS makes the same point: a year's change is not the sum of the monthly changes.</li><li><b>Points are not percent.</b> A rate moving from 4% to 5% is up 1 percentage point, which is a 25% increase.</li><li><b>Mind the base.</b> “30% more” and “30% of” are different questions. Say which value you are comparing against.</li></ul><h2>Sources</h2><ul><li><a href='https://www.bls.gov/cpi/factsheets/calculating-percent-changes.htm'>US Bureau of Labor Statistics: Calculating percent changes</a></li></ul><h2>FAQ</h2><h3>How do I calculate a percentage of a number?</h3><p>Divide the percentage by 100 and multiply by the number. 15% of 200 is 0.15 × 200 = 30. Use the first line.</p><h3>How do I find the percent increase between two numbers?</h3><p>Subtract the old number from the new one, divide by the old number and multiply by 100. From 80 to 100 is 20 ÷ 80 × 100 = 25%. Use the % change line.</p><h3>How do I find the original price before a discount?</h3><p>Divide the sale price by (1 − discount ÷ 100). $45 after 10% off was $50. Check it on the decrease line: decreasing 50 by 10% gives 45.</p><h3>Why do some answers show four decimals?</h3><p>Results are rounded to at most four decimal places, so 1 is 33.3333% of 3. Round the figure further for money or reports.</p><h3>Does it work with negative numbers?</h3><p>Yes. Percent change divides by the absolute value of the starting number, so going from −50 to −25 shows +50%, an increase.</p>",
+ "faq": [
+  [
+   "How do I calculate a percentage of a number?",
+   "Divide the percentage by 100 and multiply by the number. 15% of 200 is 0.15 × 200 = 30. Use the first line."
+  ],
+  [
+   "How do I find the percent increase between two numbers?",
+   "Subtract the old number from the new one, divide by the old number and multiply by 100. From 80 to 100 is 20 ÷ 80 × 100 = 25%. Use the % change line."
+  ],
+  [
+   "How do I find the original price before a discount?",
+   "Divide the sale price by (1 − discount ÷ 100). $45 after 10% off was $50. Check it on the decrease line: decreasing 50 by 10% gives 45."
+  ],
+  [
+   "Why do some answers show four decimals?",
+   "Results are rounded to at most four decimal places, so 1 is 33.3333% of 3. Round the figure further for money or reports."
+  ],
+  [
+   "Does it work with negative numbers?",
+   "Yes. Percent change divides by the absolute value of the starting number, so going from −50 to −25 shows +50%, an increase."
+  ]
+ ]
+}

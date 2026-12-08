@@ -1,0 +1,25 @@
+{
+ "g": "<h2>How to use the business days calculator</h2><ol><li>Pick a <b>start date</b> and an <b>end date</b>.</li><li>Leave <b>Exclude US federal holidays</b> ticked for US work schedules; untick it to count every weekday.</li><li>Add <b>other days off</b> such as a state holiday or a company shutdown, typed as YYYY-MM-DD and separated by commas.</li><li>To find a deadline instead, type a number in <b>Or add business days to the start date</b>.</li></ol><p>The results list the business days, calendar days and weekend days in the range, name each holiday that fell on a weekday, and show the date that lands N business days after the start.</p><h2>How the count works</h2><p>Business days = calendar days − weekend days − weekday holidays and days off. <b>Both the start and the end date are counted</b>, the same rule as the NETWORKDAYS function in Excel. A holiday that falls on a weekend is not subtracted a second time.</p><p>Example: November 2 to November 30, 2026 is 29 calendar days with 8 weekend days. Veterans Day (Wednesday, November 11) and Thanksgiving (Thursday, November 26) are weekdays, so 29 − 8 − 2 = 19 business days. Add November 27 as a day off and the result is 18.</p><h2>Counting a range vs adding days</h2><p>The two parts follow different conventions, which matters for deadlines. <b>Adding</b> business days does not count the start day: 10 business days after Monday, November 2, 2026 is Tuesday, November 17, skipping the weekends and Veterans Day. <b>Counting</b> November 2 to November 17 gives 11, because both ends are included. If a contract says “within 10 business days of receipt”, the added date is usually the one you want, but the contract's own definition wins. A negative number counts backwards: −10 from November 17 returns November 2.</p><h2>Federal holidays and observed days</h2><p>The tool uses the 11 holidays set by federal law (5 U.S.C. 6103): New Year's Day, Martin Luther King Jr. Day, Washington's Birthday, Memorial Day, Juneteenth, Independence Day, Labor Day, Columbus Day, Veterans Day, Thanksgiving and Christmas. When one falls on a Saturday, federal employees get the Friday before off; on a Sunday, the Monday after, as published by the Office of Personnel Management. In 2026, July 4 is a Saturday, so Friday, July 3 is the day off. In 2027, January 1, 2028 falls on a Saturday, so Friday, December 31, 2027 is the observed day.</p><h2>When the result needs adjusting</h2><ul><li><b>State and company holidays</b> such as the day after Thanksgiving are not built in; add them as other days off.</li><li><b>Banks and stock markets</b> follow their own holiday calendars, so check settlement and payment dates with them.</li><li><b>Other countries</b> have different holidays; untick the federal option and enter yours by hand.</li></ul><h2>Sources</h2><ul><li><a href='https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/'>US Office of Personnel Management: Federal holidays</a></li><li><a href='https://www.law.cornell.edu/uscode/text/5/6103'>5 U.S.C. 6103: Holidays</a></li><li><a href='https://support.microsoft.com/en-us/office/networkdays-function-48e717bf-a7a3-495f-969e-5005e3eb18e7'>Microsoft: NETWORKDAYS function</a></li></ul><h2>FAQ</h2><h3>How many working days are in 2026?</h3><p>250. There are 261 weekdays in 2026, and all 11 federal holidays (with July 3 observed for July 4) fall on weekdays. 2027 has 249.</p><h3>Does the count include the start and end dates?</h3><p>Yes. Both are counted when they are business days, like Excel's NETWORKDAYS. Adding business days is different: the start day is skipped.</p><h3>How do I find the date 30 business days from today?</h3><p>Set today as the start date and type 30 in the add box. 30 business days after December 15, 2026 is January 29, 2027, skipping Christmas and New Year's Day.</p><h3>Does it include state holidays or the day after Thanksgiving?</h3><p>No. Type them in Other days off, separated by commas, for example 2026-11-27.</p><h3>How many business days are in December 2026?</h3><p>22, counting December 1 to 31 with Christmas Day excluded.</p>",
+ "faq": [
+  [
+   "How many working days are in 2026?",
+   "250. There are 261 weekdays in 2026, and all 11 federal holidays (with July 3 observed for July 4) fall on weekdays. 2027 has 249."
+  ],
+  [
+   "Does the count include the start and end dates?",
+   "Yes. Both are counted when they are business days, like Excel's NETWORKDAYS. Adding business days is different: the start day is skipped."
+  ],
+  [
+   "How do I find the date 30 business days from today?",
+   "Set today as the start date and type 30 in the add box. 30 business days after December 15, 2026 is January 29, 2027, skipping Christmas and New Year's Day."
+  ],
+  [
+   "Does it include state holidays or the day after Thanksgiving?",
+   "No. Type them in Other days off, separated by commas, for example 2026-11-27."
+  ],
+  [
+   "How many business days are in December 2026?",
+   "22, counting December 1 to 31 with Christmas Day excluded."
+  ]
+ ]
+}

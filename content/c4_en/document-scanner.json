@@ -1,0 +1,29 @@
+{
+ "g": "<h2>How to scan a document with your phone</h2><ol><li>Open this page on your phone and tap <b>Take photo</b>, or upload existing photos (JPG, PNG, WEBP or HEIC). Lay the page on a plain, darker surface so its edges stand out.</li><li>The scanner finds the four corners, crops the page and straightens it, even if the photo was taken at an angle. If the crop is off, tap <b>Adjust corners</b>, drag the green handles onto the paper corners and tap <b>Apply</b>. <b>Whole image</b> skips cropping.</li><li>Pick a filter: <b>Magic color</b> evens out shadows and whitens the paper but keeps stamps and signatures in color; <b>B&amp;W scan</b> gives crisp black text; <b>Grayscale</b> sits in between; <b>Original</b> leaves the photo untouched.</li><li>Rotate or delete pages and add more. Reorder them if needed.</li><li>Choose a <b>PDF page size</b> and tap <b>Download PDF</b>, or <b>Download JPG</b> for single images.</li></ol><h2>Letter, A4 or Fit to scan?</h2><p>US Letter is 8.5 × 11 in and A4 is 210 × 297 mm. With either, each scan is scaled to fit the page, which suits documents you will print or submit to an office that expects a standard size. <b>Fit to scan</b> makes every PDF page the shape of the cropped scan, so receipts and ID cards are not padded with white space.</p><h2>Searchable PDFs and text extraction</h2><p>Tick <b>Searchable PDF</b> and every page is run through optical character recognition (OCR) with the open-source Tesseract engine. An invisible text layer is placed over the image, so you can search with Ctrl+F and select text, and document systems can index the file. <b>Extract text (OCR)</b> instead shows the recognized text in a box for copying.</p><p>Two limits to know. OCR uses the language of the page you are on, so for a French letter, open the French version. And the hidden layer in the PDF only stores basic Latin characters: letters with accents, such as é or ă, are left out of the searchable text, though the scanned image itself is unchanged. If you need accented text, use Extract text, which keeps the accents.</p><h2>Getting a sharp scan</h2><ul><li>Use daylight or an even lamp and keep your own shadow off the page.</li><li>Hold the phone roughly parallel to the paper. Moderate angles are corrected, but steep ones stretch the far edge and lose detail.</li><li>Fill most of the frame. Photos are processed at up to 3,000 px and pages are saved at up to 2,200 px on the long side, about 200 pixels per inch on a Letter page.</li><li>For receipts and typed text, B&amp;W scan gives the smallest, clearest file and the best OCR. For photos, colored charts or forms with colored stamps, use Magic color or Original.</li></ul><h2>Privacy</h2><p>The photo is processed on your own phone or computer: corner detection, straightening, filters and OCR all run in the browser, and the PDF is assembled locally with the pdf-lib library. The OCR engine and language data are downloaded the first time you use them; your documents are never sent. That makes it suitable for IDs, contracts and payslips, but keep the downloaded files somewhere safe.</p><h2>Sources</h2><ul><li><a href='https://github.com/tesseract-ocr/tesseract'>Tesseract OCR (open-source engine)</a></li><li><a href='https://pdf-lib.js.org/'>pdf-lib (PDF creation library)</a></li></ul><h2>FAQ</h2><h3>Is it free, and is there a watermark?</h3><p>It is free, with no sign-up, no watermark and no page limit.</p><h3>Does it work on iPhone and Android?</h3><p>Yes, in Safari, Chrome, Firefox and Edge. Take photo opens the rear camera, and iPhone HEIC photos are supported.</p><h3>Why does the crop miss the page edge?</h3><p>Edge detection needs contrast. Put the paper on a darker surface, or tap Adjust corners and drag the handles onto the corners yourself.</p><h3>Can I scan several pages into one PDF?</h3><p>Yes. Keep adding photos; each becomes a page. Rotate, delete or reorder them, then download a single PDF.</p><h3>Why can't I find accented words in my searchable PDF?</h3><p>The hidden text layer stores basic Latin letters only, so accented characters are dropped from it. Use Extract text to copy the full text with accents.</p><h3>Are my scans uploaded or stored?</h3><p>No. Everything happens in your browser. Only the OCR engine is downloaded, once, and nothing is kept after you close the page.</p>",
+ "faq": [
+  [
+   "Is it free, and is there a watermark?",
+   "It is free, with no sign-up, no watermark and no page limit."
+  ],
+  [
+   "Does it work on iPhone and Android?",
+   "Yes, in Safari, Chrome, Firefox and Edge. Take photo opens the rear camera, and iPhone HEIC photos are supported."
+  ],
+  [
+   "Why does the crop miss the page edge?",
+   "Edge detection needs contrast. Put the paper on a darker surface, or tap Adjust corners and drag the handles onto the corners yourself."
+  ],
+  [
+   "Can I scan several pages into one PDF?",
+   "Yes. Keep adding photos; each becomes a page. Rotate, delete or reorder them, then download a single PDF."
+  ],
+  [
+   "Why can't I find accented words in my searchable PDF?",
+   "The hidden text layer stores basic Latin letters only, so accented characters are dropped from it. Use Extract text to copy the full text with accents."
+  ],
+  [
+   "Are my scans uploaded or stored?",
+   "No. Everything happens in your browser. Only the OCR engine is downloaded, once, and nothing is kept after you close the page."
+  ]
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "g": "<h2>How to use the salary converter</h2><ol><li>Enter the <b>pay amount</b> and choose what it is <b>per</b>: hour, day, week, every 2 weeks, twice a month, month or year.</li><li>Set <b>hours per week</b>. 40 is a standard full-time week; use your real schedule if it differs.</li><li>Set <b>paid weeks per year</b>. Keep 52 if your vacation and holidays are paid; lower it for unpaid time off.</li></ol><p>All seven pay periods update as you type, so you can start from any of them.</p><h2>The formulas</h2><ul><li>Annual pay = hourly rate × hours per week × paid weeks per year.</li><li>Hourly rate = annual pay ÷ (hours per week × paid weeks).</li><li>Weekly = hourly × hours per week. Daily = weekly ÷ 5, assuming a five-day week.</li><li>Biweekly = weekly × 2 (26 paychecks). Semi-monthly = annual ÷ 24. Monthly = annual ÷ 12.</li></ul><p>Example: $25 an hour for 40 hours and 52 paid weeks is 25 × 40 × 52 = $52,000 a year. That is $1,000 a week, $2,000 biweekly, $2,166.67 semi-monthly and $4,333.33 a month. The other way round, $75,000 a year ÷ 2,080 hours is $36.06 an hour.</p><h2>2,080 hours is a convention, not a law</h2><p>40 hours × 52 weeks = 2,080 hours is the usual private-sector divisor, but a calendar year really contains 260, 261 or 262 weekdays. The US federal government therefore divides annual pay by 2,087 hours, the 28-year average worked out by the GAO and set in law (5 U.S.C. 5504), according to the Office of Personnel Management. On that basis $75,000 a year is $35.94 an hour instead of $36.06. If an offer letter quotes an hourly equivalent, ask which divisor it uses.</p><h2>Part-time, unpaid leave and overtime</h2><ul><li><b>Shorter weeks or unpaid weeks:</b> $22 an hour for 37.5 hours a week with two unpaid weeks (50 paid weeks) comes to $41,250 a year, not the $45,760 a 40-hour, 52-week assumption would give.</li><li><b>Overtime is not included.</b> Under the Fair Labor Standards Act, non-exempt employees must get at least 1.5 times their regular rate for hours over 40 in a workweek. Use the <a href='/time-card-calculator/'>time card calculator</a> for weeks with overtime.</li><li><b>Minimum wage:</b> the federal minimum is $7.25 an hour, in effect since July 24, 2009. Full time, that is $15,080 a year. Many states set a higher minimum.</li></ul><h2>Gross pay, not take-home pay</h2><p>Every figure here is gross pay, before federal and state income tax, Social Security and Medicare, retirement contributions and insurance premiums, so your paycheck will be lower. Biweekly payrolls also produce 27 paydays in some years instead of 26, which changes what you actually receive in that calendar year.</p><h2>Sources</h2><ul><li><a href='https://www.opm.gov/policy-data-oversight/pay-leave/pay-administration/fact-sheets/computing-hourly-rates-of-pay-using-the-2087-hour-divisor/'>OPM: Computing hourly rates of pay using the 2,087-hour divisor</a></li><li><a href='https://www.dol.gov/agencies/whd/minimum-wage'>US Department of Labor: Minimum wage</a></li><li><a href='https://www.dol.gov/agencies/whd/overtime'>US Department of Labor: Overtime pay</a></li></ul><h2>FAQ</h2><h3>How much is $20 an hour per year?</h3><p>$41,600 a year at 40 hours a week and 52 paid weeks, or $3,466.67 a month. With two unpaid weeks it is $40,000.</p><h3>How much is $50,000 a year per hour?</h3><p>$50,000 ÷ 2,080 hours = $24.04 an hour for a 40-hour week. Change the hours per week if your schedule is different.</p><h3>What is the difference between biweekly and semi-monthly pay?</h3><p>Biweekly means every two weeks, 26 paychecks a year. Semi-monthly means twice a month, 24 paychecks. On $52,000 a year that is $2,000 versus $2,166.67 per check.</p><h3>Why is my monthly pay more than four weekly paychecks?</h3><p>A month averages about 4.33 weeks (52 ÷ 12), not 4. So $1,000 a week works out to $4,333.33 a month.</p><h3>What if I have unpaid time off?</h3><p>Lower paid weeks per year. Two unpaid weeks means 50; the annual, monthly and semi-monthly figures drop while the hourly rate stays the same.</p><h3>Does it include taxes or overtime?</h3><p>No. It converts gross straight-time pay only. Overtime and deductions depend on your hours, state and benefits.</p>",
+ "faq": [
+  [
+   "How much is $20 an hour per year?",
+   "$41,600 a year at 40 hours a week and 52 paid weeks, or $3,466.67 a month. With two unpaid weeks it is $40,000."
+  ],
+  [
+   "How much is $50,000 a year per hour?",
+   "$50,000 ÷ 2,080 hours = $24.04 an hour for a 40-hour week. Change the hours per week if your schedule is different."
+  ],
+  [
+   "What is the difference between biweekly and semi-monthly pay?",
+   "Biweekly means every two weeks, 26 paychecks a year. Semi-monthly means twice a month, 24 paychecks. On $52,000 a year that is $2,000 versus $2,166.67 per check."
+  ],
+  [
+   "Why is my monthly pay more than four weekly paychecks?",
+   "A month averages about 4.33 weeks (52 ÷ 12), not 4. So $1,000 a week works out to $4,333.33 a month."
+  ],
+  [
+   "What if I have unpaid time off?",
+   "Lower paid weeks per year. Two unpaid weeks means 50; the annual, monthly and semi-monthly figures drop while the hourly rate stays the same."
+  ],
+  [
+   "Does it include taxes or overtime?",
+   "No. It converts gross straight-time pay only. Overtime and deductions depend on your hours, state and benefits."
+  ]
+ ]
+}

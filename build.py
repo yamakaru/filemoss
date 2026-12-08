@@ -1,6 +1,17 @@
 import os,json,html,shutil
 exec(open("tools_img.py").read());exec(open("tools_office.py").read());exec(open("tools_scan.py").read());exec(open("tools_pdf2.py").read());exec(open("tools_new.py").read())
 TOOLS={**T,**O}
+# C4: rewritten English guide (with its own FAQ section) per tool, content/c4_en/<slug>.json. Only the EN pages change;
+# localized pages keep their pre-C4 body from legacy_en/ (see i18n.py) until the new text is translated.
+import json as _c4j,glob as _c4g
+for _f in sorted(_c4g.glob("content/c4_en/*.json")):
+    _s=os.path.basename(_f)[:-5];_c=_c4j.load(open(_f,encoding="utf-8"))
+    assert _s in TOOLS and _c["g"].strip() and _c["faq"],_s
+    for _k in ("g","t"):
+        if _k in _c:TOOLS[_s][_k]=_c[_k]
+    # "d" is also the card text on every other page, and localized pages cannot get a new translation without credits,
+    # so the rewritten description is used only for the tool's own meta description, subtitle and JSON-LD ("d_page").
+    if "d" in _c:TOOLS[_s]["d_page"]=_c["d"]
 exec(open("config.py").read())
 SITE=os.environ.get("BASE_URL",BASE_URL).rstrip("/")
 KEY=open(".indexnow_key").read().strip()
@@ -42,7 +53,7 @@ open("dist/_redirects","w").write("/en    /    301\n/en/   /    301\n/en/*  /:sp
 import subprocess;subprocess.run(["python3","make_og.py",SITE],check=True)
 open("dist/_headers","w").write("/*\n  Strict-Transport-Security: max-age=31536000\n/assets/*\n  Cache-Control: public, max-age=604800\n/*.mjs\n  Content-Type: text/javascript\n")
 for k,v in TOOLS.items():
-    c=v['cat'];rel_keys=[x for x in CATS[c] if x!=k][:4];rel="".join(card(x) for x in rel_keys)
+    _dp=v.get('d_page',v['d']);c=v['cat'];rel_keys=[x for x in CATS[c] if x!=k][:4];rel="".join(card(x) for x in rel_keys)
     libs="".join(f"<script src='/assets/{l}'></script>" for l in v['libs'])
     faqs=list(v['faq']) if 'faq' in v else []
     fq="".join(f"<details{' open' if j==0 else ''}><summary>{q}</summary><p>{a}</p></details>" for j,(q,a) in enumerate(faqs))
@@ -56,8 +67,8 @@ for k,v in TOOLS.items():
         _fs=""
     rel_sec=(f"<aside class='related' aria-label='Related tools'><h2 class='h' style='margin-bottom:12px'>Related tools</h2><div class='rel'>{rel}</div></aside>" if rel_keys else "")
     side="<aside class='side' aria-label='Sidebar'><div class='ad ad-mr' aria-hidden='true'></div><nav class='pop' aria-label='Popular tools'><h2>Popular tools</h2>"+"".join(f"<a href='/{x}/'>{TOOLS[x]['h']}</a>" for x in [y for y in POP if y!=k][:7])+"</nav><div class='sticky'><div class='ad ad-sky' aria-hidden='true'></div></div></aside>"
-    body=f"<div class='w tp'><div class='toolcol'><main class='main'><nav class='crumb' aria-label='Breadcrumb'><a href='/'>Home</a>  /  <a href='/#tools'>{c}</a>  /  {v['h']}</nav><div class='th'><h1>{v['h']}</h1><p>{v['d']}</p></div><section class='toolbox'>{v['ui']}</section><p class='priv'><a href='/how-we-test/'>How we test these tools</a></p><div class='ad ad-mr mob-ad' aria-hidden='true'></div><article class='guide panel'>{_g}</article>{_fs if _dup else ''}<div class='slot'><!-- AD_SLOT --></div>{'' if _dup else _fs}</main>{rel_sec}</div>{side}</div>"
-    page(k,v['t'],v['d'],body,{"@context":"https://schema.org","@type":"WebApplication","name":v['h'],"url":f"{SITE}/{k}/","applicationCategory":"BusinessApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":v['d']},
+    body=f"<div class='w tp'><div class='toolcol'><main class='main'><nav class='crumb' aria-label='Breadcrumb'><a href='/'>Home</a>  /  <a href='/#tools'>{c}</a>  /  {v['h']}</nav><div class='th'><h1>{v['h']}</h1><p>{_dp}</p></div><section class='toolbox'>{v['ui']}</section><p class='priv'><a href='/how-we-test/'>How we test these tools</a></p><div class='ad ad-mr mob-ad' aria-hidden='true'></div><article class='guide panel'>{_g}</article>{_fs if _dup else ''}<div class='slot'><!-- AD_SLOT --></div>{'' if _dup else _fs}</main>{rel_sec}</div>{side}</div>"
+    page(k,v['t'],_dp,body,{"@context":"https://schema.org","@type":"WebApplication","name":v['h'],"url":f"{SITE}/{k}/","applicationCategory":"BusinessApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":_dp},
          f"<script src='/assets/core.js'></script><script src='/assets/ui.js'></script>{libs}<script>{v['js']}</script>")
 srch='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg>'
 n=len(TOOLS)
