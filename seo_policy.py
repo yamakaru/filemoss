@@ -79,7 +79,18 @@ def page_noindex(lang, path):
         return True
     if (is_contact(path) or is_privacy(path)) and lang != "en":
         return True
+    # C7a (temporary): translated tool pages in the indexed non-English languages
+    # (es/it on PorchMath, es/it/pt on FileMoss) are noindex, follow until their
+    # translation is rewritten and approved. Home and About stay indexable.
+    if lang != "en" and is_tool_path(path):
+        return True
     return False
+
+NON_TOOL_PATHS = {"/", "/about/", "/contact/", "/privacy/"} | EN_ONLY
+
+def is_tool_path(path):
+    """A tool page: /<slug>/ that is not the home page, About, Contact, Privacy or an EN-only page."""
+    return norm(path) not in NON_TOOL_PATHS
 
 def page_in_sitemap(lang, path):
     """EN contact is indexable but omitted from the sitemap (spec C2)."""
