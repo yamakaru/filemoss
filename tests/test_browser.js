@@ -76,7 +76,9 @@ ok('xlsx→csv: content',b.toString('utf8').replace(/^\uFEFF/,'').split('\r\n')[
 // calculators via UI
 async function val(p,sel){return (await p.textContent(sel)).trim()}
 p=await open('hourly-to-salary-calculator');ok('salary: $25/h → $52,000.00',(await val(p,'#r')).includes('$52,000.00'));await p.close();
-p=await open('meeting-cost-calculator');ok('meeting: default → $318.75',(await val(p,'#r')).includes('$318.75'));await p.close();
+p=await open('meeting-cost-calculator');ok('meeting: default → $318.75',(await val(p,'table#r')).includes('$318.75'));
+await p.fill('#m','30');ok('meeting: changing length → $159.38',(await val(p,'table#r')).includes('$159.38'));
+await p.fill('#rate','170000');ok('meeting: changing pay → $318.75',(await val(p,'table#r')).includes('$318.75'));ok('meeting: label linked to pay input',(await p.locator('table#r').count())===1&&(await p.locator('label[for=rate]').count())===1&&(await p.locator('#rate').getAttribute('type'))==='number');await p.close();
 p=await open('business-days-calculator');ok('business days Nov 2026 → 19',(LOC?/[)）]\s*19/:/included\)19/).test(await val(p,'#r')),await val(p,'#r'));ok('add 10 bd → Nov 17',(await val(p,'#r')).includes('Nov 17, 2026'));await p.close();
 p=await open('time-card-calculator');ok('time card default 5×8h → 40h, $800.00',(await val(p,'#r')).includes('40h 00m')&&(await val(p,'#r')).includes('$800.00'),await val(p,'#r'));await p.close();
 p=await open('percentage-calculator');ok('percent: 15% of 200 = 30',(await val(p,'#r1'))==='= 30');ok('percent change 80→100',(await val(p,'#r3')).startsWith('= +25%'));await p.close();
